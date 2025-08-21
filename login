@@ -6,18 +6,11 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
   <link href="https://fonts.googleapis.com/css2?family=Grand+Hotel&display=swap" rel="stylesheet"/>
-  <style>
-    body {
-      font-family: 'Inter', sans-serif;
-    }
-    .font-instagram {
-      font-family: 'Grand Hotel', cursive;
-    }
-    .hidden { display: none; }
-  </style>
+  <link rel="stylesheet" href="style.css"/>
 </head>
 <body class="bg-black text-white min-h-screen flex flex-col justify-between">
-  <!-- Kotak Login -->
+  <main class="flex justify-center items-center flex-grow">
+    <!-- Kotak Login -->
     <section class="w-full max-w-sm text-center" id="loginBox">
       <h1 class="font-instagram text-white text-4xl mb-6">meow word </h1>
       <form class="flex flex-col space-y-3 mb-4" onsubmit="return false;">
@@ -48,50 +41,9 @@
   </main>
 
   <footer class="text-gray-500 text-xs text-center py-6 px-4 select-none">
-    © 2025 meow word from cinta </footer>
+    © 2025 meow word from cinta
+  </footer>
 
-  <script>
-    const user = "admin";
-    const pass = "123";
-
-    if (localStorage.getItem("loginUser")) {
-      showWelcome(localStorage.getItem("loginUser"));
-    }
-
-    function login() {
-      const uname = document.getElementById("username").value.trim();
-      const pwd = document.getElementById("password").value.trim();
-      const errorMsg = document.getElementById("errorMsg");
-
-      if (!uname || !pwd) {
-        errorMsg.textContent = "Username dan password wajib diisi.";
-        errorMsg.classList.remove("hidden");
-        return;
-      }
-
-      if (uname === user && pwd === pass) {
-        localStorage.setItem("loginUser", uname);
-        showWelcome(uname);
-      } else {
-        errorMsg.textContent = "Username atau password salah.";
-        errorMsg.classList.remove("hidden");
-      }
-    }
-
-    function logout() {
-      localStorage.removeItem("loginUser");
-      document.getElementById("loginBox").classList.remove("hidden");
-      document.getElementById("welcomeBox").classList.add("hidden");
-      document.getElementById("username").value = "";
-      document.getElementById("password").value = "";
-    }
-
-    function showWelcome(name) {
-      document.getElementById("loginBox").classList.add("hidden");
-      document.getElementById("welcomeBox").classList.remove("hidden");
-      document.getElementById("welcomeUser").textContent = "Halo, " + name;
-    }
-  </script>
-
+  <script src="script.js"></script>
 </body>
 </html>
